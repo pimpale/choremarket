@@ -48,8 +48,8 @@ export default function PreferencesPage({
     setSaveState('Saving…');
     // A blank field is left unset (null): the economics then treat an unset bid
     // as a very large ask, so a roommate who never bid is never auto-assigned.
-    // Saving appends an edit stamped now, so it applies to the current week
-    // forward and never rewrites settled past weeks.
+    // Saving appends an edit effective from the current week, so it carries
+    // forward and never reprices earlier weeks.
     await api('/api/preferences', {
       method: 'PUT',
       body: JSON.stringify({

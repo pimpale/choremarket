@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from datetime import date
 from pathlib import Path
 
 from .mock_data import MOCK_ROOMMATES
+from .weeks import week_start_for
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 # (e.g. a Railway volume mounted at /data).
 DB_PATH = Path(os.environ.get("CHOREMARKET_DB", str(ROOT / "choremarket.sqlite3")))
 DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+# Sentinel "since the beginning of time" effective week: a preference applying
+# from it prices every week, past included (mock/seed data, migrated legacy rows).
+BASE_EFFECTIVE_WEEK = "1970-01-01"
 
 
 def connect() -> sqlite3.Connection:
@@ -64,11 +70,14 @@ def init_db() -> None:
             );
 
             -- Append-only WTP/bid edit log keyed by recurring chore. Every edit
-            -- inserts a new row stamped with when it was made (created_at); the
-            -- value in force for a given week is the most recent row whose edit
-            -- landed on or before the end of that week. So editing a bid changes
-            -- the current/future weeks but never rewrites settled past weeks, and
-            -- the full history is preserved. wtp/bid are nullable: an unset value
+            -- inserts a new row tagged with the week it applies from
+            -- (effective_week, a Sunday) and stamped with when it was made
+            -- (created_at, audit only). The value in force for week W is the row
+            -- with the latest effective_week <= W, the most recent edit winning
+            -- ties. So editing week W reprices W and carries forward until the
+            -- next week with its own edit, without touching earlier weeks; past
+            -- weeks can be corrected the same way. The full history is
+            -- preserved. wtp/bid are nullable: an unset value
             -- means "no preference", which the client treats as $0 WTP and a very
             -- large bid (so an un-bid roommate is never auto-assigned), exactly
             -- like one-offs.
@@ -78,6 +87,7 @@ def init_db() -> None:
                 recurring_chore_id INTEGER NOT NULL REFERENCES recurring_chores(id),
                 wtp_cents INTEGER,
                 bid_cents INTEGER,
+                effective_week TEXT NOT NULL,
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             );
 
@@ -126,6 +136,7 @@ def init_db() -> None:
             """
         )
         _migrate_chore_preferences(conn)
+        _migrate_preference_effective_week(conn)
         seed_recurring_chores(conn)
         seed_roommates(conn)
 
@@ -156,6 +167,34 @@ def _migrate_chore_preferences(conn: sqlite3.Connection) -> None:
         FROM chore_preferences_old;
         DROP TABLE chore_preferences_old;
         """
+    )
+
+
+# Databases from before effective_week resolved each week by edit time alone
+# (created_at). Add the column and backfill it from created_at: the
+# beginning-of-time sentinel stays the beginning of time, and every other edit
+# applies from the week it was stamped in (future-week edits were stamped at that
+# week's Sunday, so they land on that week).
+def _migrate_preference_effective_week(conn: sqlite3.Connection) -> None:
+    columns = {row["name"] for row in conn.execute("PRAGMA table_info(chore_preferences)")}
+    if "effective_week" in columns:
+        return
+    conn.execute(
+        f"ALTER TABLE chore_preferences ADD COLUMN effective_week TEXT NOT NULL "
+        f"DEFAULT '{BASE_EFFECTIVE_WEEK}'"
+    )
+    rows = conn.execute("SELECT id, created_at FROM chore_preferences").fetchall()
+    conn.executemany(
+        "UPDATE chore_preferences SET effective_week = ? WHERE id = ?",
+        [
+            (
+                BASE_EFFECTIVE_WEEK
+                if str(row["created_at"]).startswith("1970-")
+                else week_start_for(date.fromisoformat(str(row["created_at"])[:10])).isoformat(),
+                row["id"],
+            )
+            for row in rows
+        ],
     )
 
 

@@ -299,11 +299,11 @@ def test_preferences_by_chore_shape(fresh_db):
     assert grid[chore["id"]][other["id"]] == {"wtp_cents": None, "bid_cents": None}
 
 
-def test_recurring_preference_edit_is_future_only(fresh_db):
+def test_recurring_preference_edit_applies_from_current_week(fresh_db):
     roommate = repo.active_roommates()[0]
     chore = repo.active_recurring_chores()[0]
     # An original bid effective for all of history, then an edit made "now".
-    repo.save_preference(roommate["id"], chore["id"], 1000, 1000, created_at=repo.BASE_CREATED_AT)
+    repo.save_preference(roommate["id"], chore["id"], 1000, 1000, effective_week=repo.BASE_EFFECTIVE_WEEK)
     repo.save_preference(roommate["id"], chore["id"], 2000, 2000)
 
     # A long-settled past week still sees the original value...
@@ -314,15 +314,94 @@ def test_recurring_preference_edit_is_future_only(fresh_db):
     assert current_grid[chore["id"]][roommate["id"]] == {"wtp_cents": 2000, "bid_cents": 2000}
 
 
+def _pref_as_of(chore_id: int, roommate_id: int, week: date) -> dict[str, int | None]:
+    return repo.preferences_by_chore(as_of_week=week.isoformat())[chore_id][roommate_id]
+
+
+def test_upcoming_week_edit_leaves_current_week_alone(fresh_db):
+    roommate = repo.active_roommates()[0]
+    chore = repo.active_recurring_chores()[0]
+    this_week, next_week = current_week(), upcoming_week()
+    repo.save_preference(roommate["id"], chore["id"], 1000, 1000, effective_week=repo.BASE_EFFECTIVE_WEEK)
+
+    repo.save_preference(roommate["id"], chore["id"], 3000, 3000, effective_week=next_week.isoformat())
+    assert _pref_as_of(chore["id"], roommate["id"], this_week) == {"wtp_cents": 1000, "bid_cents": 1000}
+    assert _pref_as_of(chore["id"], roommate["id"], next_week) == {"wtp_cents": 3000, "bid_cents": 3000}
+
+    # Editing this week afterwards reprices this week, but next week keeps its
+    # own explicit value.
+    repo.save_preference(roommate["id"], chore["id"], 2000, 2000, effective_week=this_week.isoformat())
+    assert _pref_as_of(chore["id"], roommate["id"], this_week) == {"wtp_cents": 2000, "bid_cents": 2000}
+    assert _pref_as_of(chore["id"], roommate["id"], next_week) == {"wtp_cents": 3000, "bid_cents": 3000}
+
+
+def test_past_week_correction_carries_forward_to_next_edit(fresh_db):
+    roommate = repo.active_roommates()[0]
+    chore = repo.active_recurring_chores()[0]
+    w1, w2, w3, w4 = (date(2026, 6, 7), date(2026, 6, 14), date(2026, 6, 21), date(2026, 6, 28))
+    repo.save_preference(roommate["id"], chore["id"], 1000, 1000, effective_week=repo.BASE_EFFECTIVE_WEEK)
+    repo.save_preference(roommate["id"], chore["id"], 4000, 4000, effective_week=w4.isoformat())
+
+    # Correct w2 after the fact (a mid-week date snaps to its Sunday).
+    repo.save_preference(roommate["id"], chore["id"], 2000, 2000, effective_week="2026-06-17")
+    assert _pref_as_of(chore["id"], roommate["id"], w1) == {"wtp_cents": 1000, "bid_cents": 1000}
+    assert _pref_as_of(chore["id"], roommate["id"], w2) == {"wtp_cents": 2000, "bid_cents": 2000}
+    assert _pref_as_of(chore["id"], roommate["id"], w3) == {"wtp_cents": 2000, "bid_cents": 2000}
+    assert _pref_as_of(chore["id"], roommate["id"], w4) == {"wtp_cents": 4000, "bid_cents": 4000}
+
+    # A second correction of the same week wins over the first.
+    repo.save_preference(roommate["id"], chore["id"], 2500, 2500, effective_week=w2.isoformat())
+    assert _pref_as_of(chore["id"], roommate["id"], w2) == {"wtp_cents": 2500, "bid_cents": 2500}
+
+
 def test_preference_history_keeps_every_edit(fresh_db):
     roommate = repo.active_roommates()[0]
     chore = repo.active_recurring_chores()[0]
-    repo.save_preference(roommate["id"], chore["id"], 1000, 1000, created_at=repo.BASE_CREATED_AT)
+    repo.save_preference(roommate["id"], chore["id"], 1000, 1000, effective_week=repo.BASE_EFFECTIVE_WEEK)
     repo.save_preference(roommate["id"], chore["id"], 2000, 2000)
     history = repo.preference_history_by_chore()
     entries = history[chore["id"]][roommate["id"]]
-    # Append-only: both edits are kept, oldest first.
+    # Append-only: both edits are kept, earliest-effective first.
     assert [(e["wtp_cents"], e["bid_cents"]) for e in entries] == [(1000, 1000), (2000, 2000)]
+    assert [e["effective_week"] for e in entries] == [repo.BASE_EFFECTIVE_WEEK, current_week().isoformat()]
+
+
+def test_effective_week_migration_backfills_from_created_at(tmp_path: Path):
+    db.DB_PATH = tmp_path / "legacy.sqlite3"
+    db.init_db()
+    roommate = repo.active_roommates()[0]
+    chore = repo.active_recurring_chores()[0]
+    # Rebuild chore_preferences in the pre-effective_week shape.
+    with db.connect() as conn:
+        conn.executescript(
+            """
+            DROP TABLE chore_preferences;
+            CREATE TABLE chore_preferences (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                roommate_id INTEGER NOT NULL REFERENCES roommates(id),
+                recurring_chore_id INTEGER NOT NULL REFERENCES recurring_chores(id),
+                wtp_cents INTEGER,
+                bid_cents INTEGER,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
+            """
+        )
+        conn.executemany(
+            "INSERT INTO chore_preferences (roommate_id, recurring_chore_id, wtp_cents, bid_cents, created_at)"
+            " VALUES (?, ?, ?, ?, ?)",
+            [
+                (roommate["id"], chore["id"], 1000, 1000, "1970-01-01 00:00:00"),
+                (roommate["id"], chore["id"], 2000, 2000, "2026-06-24 15:30:00"),  # a Wednesday
+                (roommate["id"], chore["id"], 3000, 3000, "2026-06-28 00:00:00"),  # future-week stamp
+            ],
+        )
+    db.init_db()
+    entries = repo.preference_history_by_chore()[chore["id"]][roommate["id"]]
+    assert [(e["effective_week"], e["bid_cents"]) for e in entries] == [
+        ("1970-01-01", 1000),
+        ("2026-06-21", 2000),
+        ("2026-06-28", 3000),
+    ]
 
 
 # --------------------------------------------------------------------------- #

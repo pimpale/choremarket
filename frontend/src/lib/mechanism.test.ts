@@ -305,23 +305,37 @@ describe('membership windows', () => {
   });
 });
 
-describe('recurring preference history (effective-dated, future-only)', () => {
+describe('recurring preference history (effective-week dated)', () => {
   // Alex: an original bid effective from the beginning of time, then an edit
-  // made on 2026-07-01. Blair never bids for this chore.
+  // effective from the week of 2026-06-28. Blair never bids for this chore.
   const history: PrefHistoryByChore = {
     5: {
       1: [
-        { created_at: '1970-01-01 00:00:00', wtp_cents: 1500, bid_cents: 900 },
-        { created_at: '2026-07-01 12:00:00', wtp_cents: 1500, bid_cents: 1300 },
+        { effective_week: '1970-01-01', created_at: '2026-06-01 09:00:00', wtp_cents: 1500, bid_cents: 900 },
+        { effective_week: '2026-06-28', created_at: '2026-07-01 12:00:00', wtp_cents: 1500, bid_cents: 1300 },
       ],
     },
   };
 
-  it('picks the latest edit that had landed by the end of the week', () => {
-    // Week ending before the edit still sees the original bid...
+  it('picks the last edit effective on or before the week', () => {
+    // A week before the edit's effective week still sees the original bid...
     expect(effectivePref(history[5][1], '2026-06-21')).toEqual({ wtp_cents: 1500, bid_cents: 900 });
-    // ...and a week ending after the edit sees the new one.
+    // ...and the effective week and later see the new one.
+    expect(effectivePref(history[5][1], '2026-06-28')).toEqual({ wtp_cents: 1500, bid_cents: 1300 });
     expect(effectivePref(history[5][1], '2026-07-05')).toEqual({ wtp_cents: 1500, bid_cents: 1300 });
+  });
+
+  it('a past-week correction applies until the next edit, latest same-week edit winning', () => {
+    const entries = [
+      ...history[5][1],
+      // Corrections to 2026-06-14, made after the 2026-06-28 edit, in this order.
+      { effective_week: '2026-06-14', created_at: '2026-07-02 08:00:00', wtp_cents: 1500, bid_cents: 1000 },
+      { effective_week: '2026-06-14', created_at: '2026-07-02 09:00:00', wtp_cents: 1500, bid_cents: 1100 },
+    ];
+    expect(effectivePref(entries, '2026-06-07')).toEqual({ wtp_cents: 1500, bid_cents: 900 });
+    expect(effectivePref(entries, '2026-06-14')).toEqual({ wtp_cents: 1500, bid_cents: 1100 });
+    expect(effectivePref(entries, '2026-06-21')).toEqual({ wtp_cents: 1500, bid_cents: 1100 });
+    expect(effectivePref(entries, '2026-06-28')).toEqual({ wtp_cents: 1500, bid_cents: 1300 });
   });
 
   it('treats an unset recurring bid as a very large ask (never auto-assigned)', () => {
@@ -338,11 +352,11 @@ describe('recurring preference history (effective-dated, future-only)', () => {
     expect(led.assigneeId).toBe(1);
   });
 
-  it('resolves each week from the value effective then (past weeks unchanged by later edits)', () => {
+  it('resolves each week from the value effective then', () => {
     const base = { recurring_chore_id: 5, assignee_id: 1, status: 'done', payout_cents: 0 } as const;
     const early = ledgerForInstance({ ...base, id: 1, week_start: '2026-06-21' }, people, {}, 'first-best', {}, history);
     const late = ledgerForInstance({ ...base, id: 2, week_start: '2026-07-05' }, people, {}, 'first-best', {}, history);
-    // first-best pays the doer their own bid: 900 back then, 1300 after the edit.
+    // first-best pays the doer their own bid: 900 before the edit, 1300 from it.
     expect(early.detail?.priceCents).toBe(900);
     expect(late.detail?.priceCents).toBe(1300);
   });

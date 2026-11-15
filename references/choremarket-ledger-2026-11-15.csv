@@ -1,0 +1,118 @@
+Week,Due,Chore,Description,Type,Assignee,Transfer,Status,Done,Failed,Blaine WTP,Blaine Bid,Emerson WTP,Emerson Bid,Govind WTP,Govind Bid,Liam WTP,Liam Bid,Matthew WTP,Matthew Bid
+2026-07-19,2026-07-25,Clean downstairs bathroom,,recurring,Matthew,$15.00,done,yes,,$5.00,$300.00,$10.00,$29.00,$10.00,$20.00,,,$10.00,$14.00
+2026-07-19,2026-07-25,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$10.00,done,yes,,$1.00,$30.00,$4.00,$19.00,$11.00,$8.00,,,$4.00,$12.00
+2026-07-19,2026-07-25,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Nathan,$12.00,done,yes,,$5.00,$50.00,$3.00,$29.00,$5.00,$12.00,,,$10.00,$20.00
+2026-07-19,2026-07-25,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$25.00,done,yes,,$8.00,$50.00,$5.00,$49.00,$50.00,$20.00,,,$20.00,$40.00
+2026-07-19,2026-07-25,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Emerson,$20.00,done,yes,,$10.00,$50.00,$30.00,$19.00,$50.00,$20.00,,,$4.00,$28.00
+2026-07-19,2026-07-25,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Govind,$24.00,done,yes,,$4.00,$50.00,$2.00,$24.00,$13.00,$21.00,,,$8.00,$35.00
+2026-07-19,2026-07-25,clean middle floor bathroom,,recurring,Matthew,$20.00,done,yes,,$5.00,$999.00,$0.00,$999.00,$10.00,$30.00,,,$20.00,$20.00
+2026-07-19,2026-07-25,clean top floor bathroom,,recurring,Emerson,$20.00,done,yes,,$5.00,$999.00,$15.00,$18.55,$0.00,$30.00,,,$30.00,$30.00
+2026-07-19,2026-07-25,fix table,,one-off,,,failed,,yes,,,,,$5.00,$25.00,,,,
+2026-07-19,2026-07-25,Fix chinesium table,,one-off,,,failed,,yes,,,,,,,,,,
+2026-07-26,2026-08-01,Clean downstairs bathroom,,recurring,Matthew,$15.00,done,yes,,$5.00,$300.00,$10.00,$29.00,$10.00,$20.00,,,$10.00,$14.00
+2026-07-26,2026-08-01,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$10.00,done,yes,,$1.00,$30.00,$4.00,$19.00,$11.00,$8.00,,,$4.00,$12.00
+2026-07-26,2026-08-01,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Nathan,$12.00,done,yes,,$5.00,$50.00,$3.00,$29.00,$5.00,$12.00,,,$10.00,$20.00
+2026-07-26,2026-08-01,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$25.00,done,yes,,$8.00,$50.00,$5.00,$49.00,$50.00,$20.00,,,$20.00,$40.00
+2026-07-26,2026-08-01,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Emerson,$20.00,done,yes,,$10.00,$50.00,$30.00,$19.00,$50.00,$20.00,,,$4.00,$28.00
+2026-07-26,2026-08-01,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Govind,$24.00,done,yes,,$4.00,$50.00,$2.00,$24.00,$13.00,$21.00,,,$8.00,$35.00
+2026-07-26,2026-08-01,clean middle floor bathroom,,recurring,Matthew,$20.00,done,yes,,$5.00,$999.00,$0.00,$999.00,$10.00,$30.00,,,$20.00,$20.00
+2026-07-26,2026-08-01,clean top floor bathroom,,recurring,Emerson,$20.00,done,yes,,$5.00,$999.00,$15.00,$18.55,$0.00,$30.00,,,$30.00,$30.00
+2026-08-02,2026-08-08,Clean downstairs bathroom,,recurring,Liam,$14.00,done,yes,,$5.00,$300.00,$10.00,$29.00,$10.00,$20.00,,$10.00,$10.00,$14.00
+2026-08-02,2026-08-08,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Liam,$8.00,done,yes,,$1.00,$30.00,$4.00,$19.00,$11.00,$8.00,,$7.00,$4.00,$12.00
+2026-08-02,2026-08-08,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Liam,$12.00,done,yes,,$5.00,$50.00,$3.00,$29.00,$5.00,$12.00,,$9.00,$10.00,$20.00
+2026-08-02,2026-08-08,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Liam,$20.00,done,yes,,$8.00,$50.00,$5.00,$49.00,$50.00,$20.00,,$19.00,$20.00,$40.00
+2026-08-02,2026-08-08,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Liam,$19.00,done,yes,,$10.00,$50.00,$30.00,$19.00,$50.00,$20.00,,$18.00,$4.00,$28.00
+2026-08-02,2026-08-08,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Liam,$20.50,done,yes,,$4.00,$50.00,$2.00,$24.00,$13.00,$21.00,,$20.00,$8.00,$35.00
+2026-08-02,2026-08-08,clean middle floor bathroom,,recurring,Liam,$20.00,done,yes,,$5.00,$999.00,$0.00,$999.00,$10.00,$30.00,,$18.00,$20.00,$20.00
+2026-08-02,2026-08-08,clean top floor bathroom,,recurring,Liam,$18.56,done,yes,,$5.00,$999.00,$15.00,$18.55,$0.00,$30.00,,$18.00,$30.00,$30.00
+2026-08-02,2026-08-08,20 mins fixing chinesium table,,one-off,,,skipped,,,$10.00,,$10.00,,$10.00,$35.00,,,$12.00,$30.00
+2026-08-09,2026-08-15,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Liam,$8.00,done,yes,,$1.00,$30.00,$4.00,$19.00,$11.00,$8.00,,$7.00,$4.00,$12.00
+2026-08-09,2026-08-15,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Liam,$12.00,done,yes,,$5.00,$50.00,$3.00,$29.00,$5.00,$12.00,,$9.00,$10.00,$20.00
+2026-08-09,2026-08-15,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Liam,$20.00,done,yes,,$8.00,$50.00,$5.00,$49.00,$50.00,$20.00,,$19.00,$20.00,$40.00
+2026-08-09,2026-08-15,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Liam,$19.00,done,yes,,$10.00,$50.00,$30.00,$19.00,$50.00,$20.00,,$18.00,$4.00,$28.00
+2026-08-09,2026-08-15,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,,,done,yes,,$4.00,$50.00,$2.00,$24.00,$13.00,$21.00,,$20.00,$8.00,$35.00
+2026-08-09,2026-08-15,,,one-off,,,skipped,,,,,,,,,,,,
+2026-08-16,2026-08-22,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Liam,$8.00,done,yes,,$1.00,$30.00,$4.00,$19.00,$11.00,$8.00,,$7.00,$4.00,$12.00
+2026-08-16,2026-08-22,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Liam,$12.00,done,yes,,$5.00,$50.00,$3.00,$29.00,$5.00,$12.00,,$9.00,$10.00,$20.00
+2026-08-16,2026-08-22,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Liam,$20.00,done,yes,,$8.00,$50.00,$5.00,$49.00,$50.00,$20.00,,$19.00,$20.00,$40.00
+2026-08-16,2026-08-22,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Liam,$19.00,done,yes,,$10.00,$50.00,$30.00,$19.00,$50.00,$20.00,,$18.00,$4.00,$28.00
+2026-08-16,2026-08-22,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Liam,$20.50,done,yes,,$4.00,$50.00,$2.00,$24.00,$13.00,$21.00,,$20.00,$8.00,$35.00
+2026-08-16,2026-08-22,Clean filter in dishwasher,,one-off,Matthew,$30.00,done,yes,,$12.00,,$12.00,$30.00,$12.00,,$12.00,,$12.00,$20.00
+2026-08-16,2026-08-22,take the trash out of the bottom of the trashcan,,one-off,,,done,yes,,$10.00,,$10.00,,$15.00,,,,$4.00,$20.00
+2026-08-16,2026-08-22,,,one-off,,,skipped,,,,,,,,,,,$10.00,
+2026-08-23,2026-08-29,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$9.75,pending,,,$1.00,$30.00,$4.00,$19.00,$11.00,$8.00,,,$4.00,$12.00
+2026-08-23,2026-08-29,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,,,skipped,,,$5.00,$50.00,$3.00,$29.00,$5.00,$12.00,,,$10.00,$20.00
+2026-08-23,2026-08-29,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,,,skipped,,,$8.00,$50.00,$5.00,$49.00,$50.00,$20.00,,,$20.00,$40.00
+2026-08-23,2026-08-29,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Emerson,$20.00,pending,,,$10.00,$50.00,$30.00,$19.00,$50.00,$20.00,,,$4.00,$28.00
+2026-08-23,2026-08-29,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Govind,$19.00,pending,,,$4.00,$50.00,$2.00,$24.00,$13.00,$21.00,,,$8.00,$35.00
+2026-08-30,2026-09-05,Clean downstairs bathroom,,recurring,Liam,$14.00,pending,,,$5.00,$300.00,$10.00,$29.00,$10.00,$20.00,,$10.00,$10.00,$14.00
+2026-08-30,2026-09-05,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$9.75,pending,,,$1.00,$30.00,$4.00,$19.00,$11.00,$8.00,,,$4.00,$12.00
+2026-08-30,2026-09-05,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$21.50,pending,,,$5.00,$50.00,$3.00,$29.00,$5.00,$12.00,,,$10.00,$20.00
+2026-08-30,2026-09-05,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$34.75,pending,,,$8.00,$50.00,$5.00,$49.00,$50.00,$20.00,,,$20.00,$40.00
+2026-08-30,2026-09-05,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Emerson,$20.00,pending,,,$10.00,$50.00,$30.00,$19.00,$50.00,$20.00,,,$4.00,$28.00
+2026-08-30,2026-09-05,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,,,skipped,,,$4.00,$50.00,$2.00,$24.00,$13.00,$21.00,,,$8.00,$35.00
+2026-08-30,2026-09-05,clean middle floor bathroom,,recurring,Liam,$20.00,pending,,,$5.00,$999.00,$0.00,$999.00,$10.00,$30.00,,$18.00,$20.00,$20.00
+2026-08-30,2026-09-05,clean top floor bathroom,,recurring,Liam,$18.56,pending,,,$5.00,$999.00,$15.00,$18.55,$0.00,$30.00,,$18.00,$30.00,$30.00
+2026-08-30,2026-09-05,clean up party ,,one-off,,,skipped,,,,,,,$20.00,$7.00,,,,
+2026-09-06,2026-09-12,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$9.75,pending,,,$1.00,$30.00,$4.00,$19.00,$11.00,$11.00,,,$4.00,$12.00
+2026-09-06,2026-09-12,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$29.00,$25.00,$12.00,,,$10.00,$20.00
+2026-09-06,2026-09-12,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Govind,$21.00,pending,,,$10.00,$50.00,$30.00,$21.00,$50.00,$20.00,,,$4.00,$28.00
+2026-09-06,2026-09-12,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Govind,$24.00,pending,,,$8.00,$50.00,$8.00,$24.00,$13.00,$21.00,,,$8.00,$35.00
+2026-09-06,2026-09-12,,,one-off,,,skipped,,,,,,,,,,,,
+2026-09-13,2026-09-19,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$9.75,pending,,,$1.00,$30.00,$4.00,$19.00,$11.00,$12.00,,,$4.00,$12.00
+2026-09-13,2026-09-19,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$29.00,$25.00,$12.00,,,$10.00,$20.00
+2026-09-13,2026-09-19,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$34.75,pending,,,$8.00,$50.00,$5.00,$49.00,$50.00,$40.00,,,$20.00,$40.00
+2026-09-13,2026-09-19,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Emerson,$28.00,pending,,,$10.00,$50.00,$30.00,$27.00,$50.00,$30.00,,,$4.00,$28.00
+2026-09-13,2026-09-19,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Emerson,$36.50,pending,,,$8.00,$50.00,$8.00,$24.00,$13.00,$30.00,,,$8.00,$35.00
+2026-09-20,2026-09-26,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,,,skipped,,,$1.00,$30.00,$4.00,$19.00,$11.00,$12.00,,,$4.00,$12.00
+2026-09-20,2026-09-26,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$29.00,$25.00,$12.00,,,$10.00,$20.00
+2026-09-20,2026-09-26,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$34.75,pending,,,$8.00,$50.00,$5.00,$49.00,$50.00,$40.00,,,$20.00,$40.00
+2026-09-20,2026-09-26,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Emerson,$28.00,pending,,,$10.00,$50.00,$30.00,$27.00,$50.00,$30.00,,,$4.00,$28.00
+2026-09-20,2026-09-26,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,,,skipped,,,$8.00,$50.00,$8.00,$24.00,$13.00,$30.00,,,$8.00,$35.00
+2026-09-27,2026-10-03,Clean downstairs bathroom,,recurring,Liam,$14.00,pending,,,$5.00,$300.00,$10.00,$29.00,$10.00,$20.00,,$10.00,$10.00,$14.00
+2026-09-27,2026-10-03,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$9.75,pending,,,$1.00,$30.00,$4.00,$19.00,$11.00,$12.00,,,$4.00,$12.00
+2026-09-27,2026-10-03,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$29.00,$25.00,$12.00,,,$10.00,$20.00
+2026-09-27,2026-10-03,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$34.75,pending,,,$8.00,$50.00,$5.00,$49.00,$50.00,$40.00,,,$20.00,$40.00
+2026-09-27,2026-10-03,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Emerson,$28.00,pending,,,$10.00,$50.00,$30.00,$27.00,$50.00,$30.00,,,$4.00,$28.00
+2026-09-27,2026-10-03,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Emerson,$30.37,pending,,,$999.00,$50.00,$8.00,$24.00,$13.00,$30.00,,,$8.00,$35.00
+2026-09-27,2026-10-03,clean middle floor bathroom,,recurring,Liam,$20.00,failed,,yes,$5.00,$999.00,$0.00,$999.00,$10.00,$30.00,,$18.00,$20.00,$20.00
+2026-09-27,2026-10-03,clean top floor bathroom,,recurring,Liam,$18.56,pending,,,$5.00,$999.00,$15.00,$18.55,$0.00,$30.00,,$18.00,$30.00,$30.00
+2026-09-27,2026-10-03,Clean bathroom 10/2 for party,,one-off,,,skipped,,,,$100.00,,,,,,,,
+2026-10-04,2026-10-10,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$9.75,pending,,,$1.00,$30.00,$4.00,$19.00,$11.00,$12.00,,,$4.00,$12.00
+2026-10-04,2026-10-10,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$29.00,$25.00,$12.00,,,$10.00,$20.00
+2026-10-04,2026-10-10,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,,,skipped,,,$8.00,$50.00,$5.00,$49.00,$50.00,$40.00,,,$20.00,$40.00
+2026-10-04,2026-10-10,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Emerson,$28.00,pending,,,$10.00,$50.00,$30.00,$27.00,$50.00,$30.00,,,$4.00,$28.00
+2026-10-11,2026-10-17,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$29.00,$25.00,$12.00,,,$10.00,$20.00
+2026-10-11,2026-10-17,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Matthew,$30.00,pending,,,$15.00,$50.00,$15.00,$49.00,$50.00,$30.00,,,$20.00,$25.00
+2026-10-11,2026-10-17,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Matthew,$27.00,pending,,,$10.00,$50.00,$30.00,$27.00,$50.00,$30.00,,,$4.00,$20.00
+2026-10-18,2026-10-24,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$9.75,pending,,,$1.00,$30.00,$4.00,$19.00,$11.00,$12.00,,,$4.00,$12.00
+2026-10-18,2026-10-24,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$24.00,$25.00,$12.00,,,$10.00,$20.00
+2026-10-18,2026-10-24,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$25.00,pending,,,$15.00,$50.00,$15.00,$49.00,$50.00,$25.00,,,$20.00,$25.00
+2026-10-18,2026-10-24,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Govind,$31.00,pending,,,$10.00,$50.00,$30.00,$31.00,$50.00,$30.00,,,$4.00,$40.00
+2026-10-18,2026-10-24,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Govind,$32.39,failed,,yes,$999.00,$50.00,$8.00,$30.01,$13.00,$30.00,,,$5.00,$35.00
+2026-10-25,2026-10-31,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Govind,$9.75,pending,,,$1.00,$30.00,$4.00,$19.00,$11.00,$12.00,,,$4.00,$12.00
+2026-10-25,2026-10-31,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$24.00,$25.00,$12.00,,,$10.00,$20.00
+2026-10-25,2026-10-31,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$25.00,pending,,,$15.00,$50.00,$15.00,$49.00,$50.00,$25.00,,,$20.00,$25.00
+2026-10-25,2026-10-31,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Govind,$31.00,pending,,,$10.00,$50.00,$30.00,$31.00,$50.00,$30.00,,,$4.00,$40.00
+2026-10-25,2026-10-31,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Govind,$32.39,pending,,,$999.00,$50.00,$8.00,$30.01,$13.00,$30.00,,,$5.00,$35.00
+2026-11-01,2026-11-07,Clean downstairs bathroom,,recurring,Liam,$14.00,pending,,,$5.00,$300.00,$10.00,$29.00,$10.00,$20.00,,$10.00,$10.00,$14.00
+2026-11-01,2026-11-07,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,,,skipped,,,$1.00,$30.00,$4.00,$19.00,$11.00,$12.00,,,$4.00,$12.00
+2026-11-01,2026-11-07,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$24.00,$25.00,$12.00,,,$10.00,$20.00
+2026-11-01,2026-11-07,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$25.00,pending,,,$15.00,$50.00,$15.00,$49.00,$50.00,$25.00,,,$20.00,$25.00
+2026-11-01,2026-11-07,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Govind,$31.00,pending,,,$10.00,$50.00,$30.00,$31.00,$50.00,$30.00,,,$4.00,$40.00
+2026-11-01,2026-11-07,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Govind,$32.39,pending,,,$999.00,$50.00,$8.00,$30.01,$13.00,$30.00,,,$5.00,$35.00
+2026-11-01,2026-11-07,clean middle floor bathroom,,recurring,,,skipped,,,$5.00,$999.00,$0.00,$999.00,$10.00,$30.00,,$18.00,$20.00,$30.00
+2026-11-01,2026-11-07,clean top floor bathroom,,recurring,Liam,$18.56,pending,,,$5.00,$999.00,$15.00,$18.55,$0.00,$30.00,,$18.00,$30.00,$30.00
+2026-11-08,2026-11-14,Clean microwave + kitchen sink,Wipe down the microwave inside and out,recurring,Matthew,$16.56,pending,,,$1.00,$30.00,$4.00,$19.00,$11.00,$15.00,,,$4.00,$12.00
+2026-11-08,2026-11-14,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$24.00,$25.00,$13.00,,,$10.00,$20.00
+2026-11-08,2026-11-14,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$25.00,pending,,,$15.00,$50.00,$15.00,$49.00,$50.00,$25.00,,,$20.00,$25.00
+2026-11-08,2026-11-14,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Matthew,$31.00,pending,,,$10.00,$50.00,$30.00,$31.00,$50.00,$35.00,,,$4.00,$30.00
+2026-11-08,2026-11-14,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,,,skipped,,,$999.00,$50.00,$8.00,$30.01,$13.00,$35.00,,,$5.00,$35.00
+2026-11-15,2026-11-21,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$24.00,$25.00,$13.00,,,$10.00,$20.00
+2026-11-15,2026-11-21,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$25.00,pending,,,$15.00,$50.00,$15.00,$49.00,$50.00,$25.00,,,$20.00,$25.00
+2026-11-15,2026-11-21,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Matthew,$31.00,pending,,,$10.00,$50.00,$30.00,$31.00,$50.00,$35.00,,,$4.00,$30.00
+2026-11-15,2026-11-21,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,,,skipped,,,$999.00,$50.00,$8.00,$30.01,$13.00,$35.00,,,$5.00,$35.00
+2026-11-22,2026-11-28,Clean table and kitchen surfaces,Clear surfaces and wipe down,recurring,Govind,$20.00,pending,,,$25.00,$50.00,$3.00,$24.00,$25.00,$13.00,,,$10.00,$20.00
+2026-11-22,2026-11-28,Dishes,put away dishes. Load dishwasher if dishes are accumulated on counter.,recurring,Govind,$25.00,pending,,,$15.00,$50.00,$15.00,$49.00,$50.00,$25.00,,,$20.00,$25.00
+2026-11-22,2026-11-28,Monday + Th Trash + Recycle,"Take out Monday trash, Take out Th trash + Recycle",recurring,Matthew,$31.00,pending,,,$10.00,$50.00,$30.00,$31.00,$50.00,$35.00,,,$4.00,$30.00
+2026-11-22,2026-11-28,Vacuum/sweep downstairs,Vacuum and sweep downstairs and the stairs,recurring,Emerson,$37.06,pending,,,$999.00,$50.00,$8.00,$30.01,$13.00,$35.00,,,$5.00,$35.00

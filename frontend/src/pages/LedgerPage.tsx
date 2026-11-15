@@ -244,11 +244,12 @@ export default function LedgerPage({ refreshToken, bump }: { refreshToken: numbe
   }
 
   // Edit a recurring chore's wtp/bid straight from the ledger. The edit is
-  // scoped to the week of the row it was made on: it takes effect for that week
-  // and forward, so editing the upcoming week's row never reprices the current
-  // week, and editing the current week's row reprices it immediately. Settled
-  // past weeks are never touched. The untouched field is preserved at its
-  // currently-effective value.
+  // effective from the week of the row it was made on and carries forward until
+  // the next week with its own edit: editing the upcoming week's row never
+  // reprices the current week, editing the current week's row reprices it
+  // immediately, and editing a past week's row corrects that history. Earlier
+  // weeks are never touched. The untouched field is preserved at its
+  // week-effective value, and an unchanged value appends nothing.
   async function saveRecurringPreference(
     instance: any,
     roommateId: number,
@@ -256,14 +257,16 @@ export default function LedgerPage({ refreshToken, bump }: { refreshToken: numbe
     value: string,
   ) {
     const current = recurringPref(instance, roommateId);
+    const edited = value.trim() ? dollarsToCents(value) : null;
+    if (edited === current[field]) return;
     const next = await api('/api/ledger/recurring-preferences', {
       method: 'PUT',
       body: JSON.stringify({
         recurring_chore_id: instance.recurring_chore_id,
         roommate_id: roommateId,
         week_start: instance.week_start,
-        wtp_cents: field === 'wtp_cents' ? (value.trim() ? dollarsToCents(value) : null) : current.wtp_cents,
-        bid_cents: field === 'bid_cents' ? (value.trim() ? dollarsToCents(value) : null) : current.bid_cents,
+        wtp_cents: field === 'wtp_cents' ? edited : current.wtp_cents,
+        bid_cents: field === 'bid_cents' ? edited : current.bid_cents,
       }),
     });
     setData(next);
@@ -789,49 +792,40 @@ export default function LedgerPage({ refreshToken, bump }: { refreshToken: numbe
                   </Fragment>
                 );
               }
-              // Recurring bids are editable on the live (current/upcoming) weeks
-              // only; editing appends an edit effective for the row's own week,
-              // so past weeks stay read-only and are never rewritten. Unset
-              // shows blank (the economics then treat it as no WTP and a very
-              // large bid).
-              if (instance.week_start >= data.current_week) {
-                return (
-                  <Fragment key={roommate.id}>
-                    <td className="num pref-cell pref-cell-start">
-                      <Form.Control
-                        key={`wtp-${pref?.wtp_cents ?? ''}`}
-                        className="sheet-input money-input pref-input"
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        placeholder="—"
-                        defaultValue={pref?.wtp_cents == null ? '' : centsToDollars(pref.wtp_cents)}
-                        onBlur={(event) =>
-                          saveRecurringPreference(instance, roommate.id, 'wtp_cents', event.currentTarget.value)
-                        }
-                      />
-                    </td>
-                    <td className="num pref-cell pref-cell-end">
-                      <Form.Control
-                        key={`bid-${pref?.bid_cents ?? ''}`}
-                        className="sheet-input money-input pref-input"
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        placeholder="—"
-                        defaultValue={pref?.bid_cents == null ? '' : centsToDollars(pref.bid_cents)}
-                        onBlur={(event) =>
-                          saveRecurringPreference(instance, roommate.id, 'bid_cents', event.currentTarget.value)
-                        }
-                      />
-                    </td>
-                  </Fragment>
-                );
-              }
+              // Recurring bids are editable on every week, past included; editing
+              // appends an edit effective from the row's own week, so it never
+              // reprices earlier weeks. Unset shows blank (the economics then
+              // treat it as no WTP and a very large bid).
               return (
                 <Fragment key={roommate.id}>
-                  <td className="num pref-cell pref-cell-start">{pref?.wtp_cents == null ? '—' : cents(pref.wtp_cents)}</td>
-                  <td className="num pref-cell pref-cell-end">{pref?.bid_cents == null ? '—' : cents(pref.bid_cents)}</td>
+                  <td className="num pref-cell pref-cell-start">
+                    <Form.Control
+                      key={`wtp-${pref?.wtp_cents ?? ''}`}
+                      className="sheet-input money-input pref-input"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="—"
+                      defaultValue={pref?.wtp_cents == null ? '' : centsToDollars(pref.wtp_cents)}
+                      onBlur={(event) =>
+                        saveRecurringPreference(instance, roommate.id, 'wtp_cents', event.currentTarget.value)
+                      }
+                    />
+                  </td>
+                  <td className="num pref-cell pref-cell-end">
+                    <Form.Control
+                      key={`bid-${pref?.bid_cents ?? ''}`}
+                      className="sheet-input money-input pref-input"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="—"
+                      defaultValue={pref?.bid_cents == null ? '' : centsToDollars(pref.bid_cents)}
+                      onBlur={(event) =>
+                        saveRecurringPreference(instance, roommate.id, 'bid_cents', event.currentTarget.value)
+                      }
+                    />
+                  </td>
                 </Fragment>
               );
             })}

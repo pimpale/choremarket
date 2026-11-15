@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import asyncio
 from contextlib import asynccontextmanager
-from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -91,7 +90,8 @@ class RecurringPreferencePayload(BaseModel):
     wtp_cents: int | None = None
     bid_cents: int | None = None
     # The week of the ledger row the edit was made on; the edit takes effect
-    # for that week and forward.
+    # from that week (past, current, or future) until the next week with its
+    # own edit. Omitted -> the current week.
     week_start: str | None = None
 
 
@@ -305,8 +305,8 @@ def api_preferences():
 
 @app.put("/api/preferences")
 def api_save_preference(payload: PreferencePayload):
-    # Appends an edit stamped now, so the change takes effect for the current
-    # week forward and settled past weeks keep whatever bid was in force then.
+    # Appends an edit effective from the current week, so the change carries
+    # forward and earlier weeks keep whatever bid was in force then.
     repository.save_preference(
         payload.roommate_id,
         payload.recurring_chore_id,
@@ -367,24 +367,22 @@ def api_save_instance_preference(payload: InstancePreferencePayload):
 @app.put("/api/ledger/recurring-preferences")
 def api_save_recurring_preference(payload: RecurringPreferencePayload):
     # Edit a recurring chore's wtp/bid straight from the ledger. The edit is
-    # scoped to the week of the row it was made on: an edit on a live week's row
-    # is stamped now (repricing that week and forward), while an edit on a
-    # future week's row is stamped at that week's start, so it never leaks back
-    # into the current week. Settled past weeks are never rewritten.
-    created_at = None
+    # effective from the week of the row it was made on: it reprices that week
+    # and carries forward until the next week with its own edit, so editing the
+    # upcoming week never reprices the current week, and editing a past week
+    # corrects that history without touching the weeks before it.
+    effective_week = None
     if payload.week_start:
         try:
-            week = repository.week_from_string(payload.week_start)
+            effective_week = repository.week_from_string(payload.week_start)
         except ValueError:
             raise HTTPException(status_code=400, detail="invalid week_start")
-        if week > date.today().isoformat():
-            created_at = f"{week} 00:00:00"
     repository.save_preference(
         payload.roommate_id,
         payload.recurring_chore_id,
         payload.wtp_cents,
         payload.bid_cents,
-        created_at=created_at,
+        effective_week=effective_week,
     )
     return api_ledger()
 

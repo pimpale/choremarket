@@ -4,9 +4,9 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from .db import connect
+from .db import BASE_EFFECTIVE_WEEK, connect
 from .mock_data import MOCK_ROOMMATES
-from .weeks import current_week, due_date_for, upcoming_week
+from .weeks import current_week, due_date_for, upcoming_week, week_start_for
 
 
 VALID_STATUSES = {"pending", "done", "failed"}
@@ -216,18 +216,15 @@ def remove_recurring_chore(chore_id: int) -> None:
 # --------------------------------------------------------------------------- #
 # Preferences (append-only wtp/bid edit log keyed by recurring chore)
 #
-# Each (roommate, recurring chore) has a *history* of wtp/bid edits, each stamped
-# with when it takes effect (created_at). The value in force for a given week is
-# the most recent edit that landed on or before the end of that week. Editing a
-# bid just appends a new row: an edit stamped now reprices the current week and
-# forward, an edit stamped at a future week's start reprices from that week
-# only, and settled past weeks keep whatever value was in force then. The whole
-# edit history is preserved.
+# Each (roommate, recurring chore) has a *history* of wtp/bid edits, each tagged
+# with the week it applies from (effective_week, a Sunday) and stamped with when
+# it was made (created_at, audit only). The value in force for week W is the
+# edit with the latest effective_week <= W, the most recent edit (highest id)
+# winning ties. Editing week W just appends a row effective from W: it reprices W
+# and every later week up to the next week with its own edit, and never touches
+# earlier weeks. That holds for past weeks too, so settled history can be
+# corrected. The whole edit history is preserved.
 # --------------------------------------------------------------------------- #
-
-# Sentinel "since the beginning of time": preferences saved with this timestamp
-# (mock data) apply to every week, past included.
-BASE_CREATED_AT = "1970-01-01 00:00:00"
 
 
 def save_preference(
@@ -235,35 +232,27 @@ def save_preference(
     recurring_chore_id: int,
     wtp_cents: int | None,
     bid_cents: int | None,
-    created_at: str | None = None,
+    effective_week: str | None = None,
 ) -> None:
-    """Append a wtp/bid edit for a (roommate, chore).
+    """Append a wtp/bid edit for a (roommate, chore) effective from a week.
 
-    ``created_at`` defaults to now, so the edit takes effect for the current week
-    onward and leaves settled past weeks untouched. Callers editing a future
-    week's row pass that week's start so the edit only applies from that week;
-    mock/seed data passes the beginning-of-time sentinel so the value applies to
-    every week.
+    ``effective_week`` defaults to the current week (any date is snapped to its
+    week's Sunday). Ledger edits pass the edited row's week; mock/seed data
+    passes the beginning-of-time sentinel so the value applies to every week.
     """
+    if effective_week is None:
+        effective_week = current_week().isoformat()
+    elif effective_week != BASE_EFFECTIVE_WEEK:
+        effective_week = week_start_for(date.fromisoformat(effective_week)).isoformat()
     with connect() as conn:
-        if created_at is None:
-            conn.execute(
-                """
-                INSERT INTO chore_preferences
-                    (roommate_id, recurring_chore_id, wtp_cents, bid_cents)
-                VALUES (?, ?, ?, ?)
-                """,
-                (roommate_id, recurring_chore_id, wtp_cents, bid_cents),
-            )
-        else:
-            conn.execute(
-                """
-                INSERT INTO chore_preferences
-                    (roommate_id, recurring_chore_id, wtp_cents, bid_cents, created_at)
-                VALUES (?, ?, ?, ?, ?)
-                """,
-                (roommate_id, recurring_chore_id, wtp_cents, bid_cents, created_at),
-            )
+        conn.execute(
+            """
+            INSERT INTO chore_preferences
+                (roommate_id, recurring_chore_id, wtp_cents, bid_cents, effective_week)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (roommate_id, recurring_chore_id, wtp_cents, bid_cents, effective_week),
+        )
 
 
 def preferences_by_chore(
@@ -278,11 +267,10 @@ def preferences_by_chore(
     as NULL/NULL (treated as $0 WTP and a very large bid, like one-offs).
     """
     as_of = as_of_week or current_week().isoformat()
-    week_end = due_date_for(date.fromisoformat(as_of)).isoformat()
     history = preference_history_by_chore()
     return {
         chore_id: {
-            roommate_id: _effective_pref_from_history(entries, week_end)
+            roommate_id: _effective_pref_from_history(entries, as_of)
             for roommate_id, entries in by_roommate.items()
         }
         for chore_id, by_roommate in history.items()
@@ -290,14 +278,14 @@ def preferences_by_chore(
 
 
 def _effective_pref_from_history(
-    entries: list[dict[str, object]], week_end: str
+    entries: list[dict[str, object]], week_start: str
 ) -> dict[str, int | None]:
-    """Pick the value in force for a week (whose last day is ``week_end``) from a
-    (roommate, chore) edit log sorted by created_at ascending: the most recent
-    edit made on or before that day. Unset -> NULL/NULL."""
+    """Pick the value in force for the week starting ``week_start`` from a
+    (roommate, chore) edit log sorted by (effective_week, id) ascending: the last
+    edit effective on or before that week. Unset -> NULL/NULL."""
     chosen = None
     for entry in entries:
-        if str(entry["created_at"])[:10] <= week_end:
+        if str(entry["effective_week"]) <= week_start:
             chosen = entry
         else:
             break
@@ -307,11 +295,12 @@ def _effective_pref_from_history(
 
 
 def preference_history_by_chore() -> dict[int, dict[int, list[dict[str, object]]]]:
-    """{recurring_chore_id: {roommate_id: [{created_at, wtp_cents, bid_cents}]}}.
+    """{recurring_chore_id: {roommate_id: [{effective_week, created_at, wtp_cents,
+    bid_cents}]}}.
 
-    Each roommate's list is the full edit log, sorted by created_at ascending.
-    The client resolves the value in force for each ledger week, so it can render
-    every week's economics from the value that was effective then.
+    Each roommate's list is the full edit log, sorted by effective_week and then
+    edit order, so the last entry effective by a week is the value in force for
+    it. The client resolves the value for each ledger week from this.
     """
     roommates = all_roommates()
     chores = active_recurring_chores()
@@ -322,15 +311,16 @@ def preference_history_by_chore() -> dict[int, dict[int, list[dict[str, object]]
             for roommate in roommates:
                 rows = conn.execute(
                     """
-                    SELECT created_at, wtp_cents, bid_cents
+                    SELECT effective_week, created_at, wtp_cents, bid_cents
                     FROM chore_preferences
                     WHERE roommate_id = ? AND recurring_chore_id = ?
-                    ORDER BY created_at, id
+                    ORDER BY effective_week, id
                     """,
                     (roommate["id"], chore["id"]),
                 ).fetchall()
                 out[chore["id"]][roommate["id"]] = [
                     {
+                        "effective_week": row["effective_week"],
                         "created_at": row["created_at"],
                         "wtp_cents": row["wtp_cents"],
                         "bid_cents": row["bid_cents"],
@@ -729,19 +719,18 @@ def convert_recurring_to_one_off(instance_id: int) -> None:
 
         # Snapshot the chore's wtp/bid effective for this instance's week for
         # every roommate (an unset preference stays NULL/NULL).
-        week_end = due_date_for(date.fromisoformat(instance["week_start"])).isoformat()
         roommate_ids = [row["id"] for row in conn.execute("SELECT id FROM roommates")]
         for roommate_id in roommate_ids:
             rows = conn.execute(
                 """
-                SELECT created_at, wtp_cents, bid_cents
+                SELECT effective_week, wtp_cents, bid_cents
                 FROM chore_preferences
                 WHERE roommate_id = ? AND recurring_chore_id = ?
-                ORDER BY created_at, id
+                ORDER BY effective_week, id
                 """,
                 (roommate_id, recurring_chore_id),
             ).fetchall()
-            pref = _effective_pref_from_history([dict(row) for row in rows], week_end)
+            pref = _effective_pref_from_history([dict(row) for row in rows], instance["week_start"])
             wtp, bid = pref["wtp_cents"], pref["bid_cents"]
             conn.execute(
                 """
@@ -1095,7 +1084,7 @@ def reset_mock_data(
                 chore_id[chore_name],
                 wtp,
                 bid,
-                created_at=BASE_CREATED_AT,
+                effective_week=BASE_EFFECTIVE_WEEK,
             )
 
     cur = current_week(today)

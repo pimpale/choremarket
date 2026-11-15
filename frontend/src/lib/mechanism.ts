@@ -43,34 +43,32 @@ export interface NullablePref {
 }
 
 // One entry in a recurring chore's append-only wtp/bid edit log: the value set
-// by an edit made at `created_at` (an ISO datetime).
+// by an edit effective from `effective_week` (a Sunday ISO date) onward, made at
+// `created_at` (an ISO datetime, audit only).
 export interface TimedPref extends NullablePref {
+  effective_week: string;
   created_at: string;
 }
 
-// recurring_chore_id -> roommate_id -> edit log (sorted by created_at asc).
+// recurring_chore_id -> roommate_id -> edit log (sorted by effective_week, then
+// edit order, ascending).
 export type PrefHistoryByChore = Record<number, Record<number, TimedPref[]>>;
 
 // An unset bid (recurring or one-off) is treated as a very large ask, so a
 // roommate who never bid is never the cheapest and never auto-assigned.
 export const DEFAULT_UNSET_BID_CENTS = 100_000_000;
 
-// Add `days` to an ISO date, in UTC, so no timezone can shift the day across a
-// boundary. Used to turn a week's Sunday start into its Saturday end.
-function addDaysIso(iso: string, days: number): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-}
-
 // The wtp/bid in force for the week starting `weekStart` from a single
-// (roommate, chore) edit log: the most recent edit that was made on or before
-// the end (Saturday) of that week. Unset -> null/null.
+// (roommate, chore) edit log: the last edit effective on or before that week
+// (among edits effective the same week, the latest made wins). With no
+// `weekStart`, the latest-effective edit. Unset -> null/null.
 export function effectivePref(entries: TimedPref[] | undefined, weekStart?: string): NullablePref {
   if (!entries || !entries.length) return { wtp_cents: null, bid_cents: null };
-  const weekEnd = weekStart ? addDaysIso(weekStart, 6) : '9999-12-31';
+  const asOf = weekStart ?? '9999-12-31';
   let chosen: TimedPref | undefined;
-  for (const entry of [...entries].sort((a, b) => a.created_at.localeCompare(b.created_at))) {
-    if (entry.created_at.slice(0, 10) <= weekEnd) chosen = entry;
+  // Stable sort: same-week edits keep the server's edit order.
+  for (const entry of [...entries].sort((a, b) => a.effective_week.localeCompare(b.effective_week))) {
+    if (entry.effective_week <= asOf) chosen = entry;
     else break;
   }
   return chosen
@@ -412,7 +410,7 @@ export interface InstanceLedger extends Ledger {
 // prefsByChore: recurring_chore_id -> roommate_id -> Pref (a single value per
 // chore). prefsHistoryByChore, when given, supersedes it for recurring chores:
 // each instance resolves the wtp/bid that was effective for *its own week*, so
-// past weeks reflect the value in force then and edits are future-only.
+// each week reflects the value in force then.
 export function ledgerForInstance(
   instance: RawInstance,
   people: Person[],
