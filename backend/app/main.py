@@ -285,7 +285,10 @@ def api_remove_recurring_chore(chore_id: int):
 def api_preferences():
     roommates = repository.active_roommates()
     chores = repository.active_recurring_chores()
-    grid = repository.preferences_by_chore()
+    # The preference editor only ever edits the upcoming week, so it shows the
+    # values in force for that week (not the current one).
+    effective_week = upcoming_week().isoformat()
+    grid = repository.preferences_by_chore(as_of_week=effective_week)
     preferences = [
         {
             "roommate_id": roommate_id,
@@ -297,6 +300,7 @@ def api_preferences():
         for roommate_id, pref in by_roommate.items()
     ]
     return {
+        "effective_week": effective_week,
         "roommates": [row_to_dict(row) for row in roommates],
         "recurring_chores": [row_to_dict(row) for row in chores],
         "preferences": preferences,
@@ -305,13 +309,15 @@ def api_preferences():
 
 @app.put("/api/preferences")
 def api_save_preference(payload: PreferencePayload):
-    # Appends an edit effective from the current week, so the change carries
-    # forward and earlier weeks keep whatever bid was in force then.
+    # Appends an edit effective from the upcoming week (the Sunday after
+    # today), so the change never reprices the week in progress or any earlier
+    # week. Repricing the current or a past week is a ledger edit.
     repository.save_preference(
         payload.roommate_id,
         payload.recurring_chore_id,
         payload.wtp_cents,
         payload.bid_cents,
+        effective_week=upcoming_week().isoformat(),
     )
     # Nothing to recompute server-side: the client derives transfers live.
     return {"ok": True}

@@ -335,6 +335,37 @@ def test_upcoming_week_edit_leaves_current_week_alone(fresh_db):
     assert _pref_as_of(chore["id"], roommate["id"], next_week) == {"wtp_cents": 3000, "bid_cents": 3000}
 
 
+def test_preference_editor_only_edits_upcoming_week(fresh_db):
+    from backend.app import main
+
+    roommate = repo.active_roommates()[0]
+    chore = repo.active_recurring_chores()[0]
+    this_week, next_week = current_week(), upcoming_week()
+    repo.save_preference(roommate["id"], chore["id"], 1000, 1000, effective_week=repo.BASE_EFFECTIVE_WEEK)
+
+    main.api_save_preference(
+        main.PreferencePayload(
+            roommate_id=roommate["id"],
+            recurring_chore_id=chore["id"],
+            wtp_cents=3000,
+            bid_cents=3000,
+        )
+    )
+    # The week in progress keeps its price; the change lands next Sunday.
+    assert _pref_as_of(chore["id"], roommate["id"], this_week) == {"wtp_cents": 1000, "bid_cents": 1000}
+    assert _pref_as_of(chore["id"], roommate["id"], next_week) == {"wtp_cents": 3000, "bid_cents": 3000}
+
+    # The editor shows the upcoming week's values, i.e. what was just saved.
+    response = main.api_preferences()
+    assert response["effective_week"] == next_week.isoformat()
+    shown = next(
+        pref
+        for pref in response["preferences"]
+        if pref["roommate_id"] == roommate["id"] and pref["recurring_chore_id"] == chore["id"]
+    )
+    assert (shown["wtp_cents"], shown["bid_cents"]) == (3000, 3000)
+
+
 def test_past_week_correction_carries_forward_to_next_edit(fresh_db):
     roommate = repo.active_roommates()[0]
     chore = repo.active_recurring_chores()[0]
